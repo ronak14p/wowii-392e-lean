@@ -1,0 +1,97 @@
+version: v0.4
+project:
+  name: Subdivided bipartite branches refute two matching bounds for 2-domination
+  description: One connected graph refutes Graffiti.pc Conjectures 392e and 392f. Its degree-two vertices
+    have an independent open neighborhood. A family of graphs has arbitrarily large additive violations
+    of both bounds.
+  authors:
+  - Ronak Patel (Avon Labs)
+  responsible_maintainers:
+  - Ronak Patel (Avon Labs)
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C69
+  - 05C70
+sources:
+- title: Subdivided bipartite branches refute two matching bounds for 2-domination
+  authors:
+  - Ronak Patel (Avon Labs)
+  type: original-proof
+  relationship: other
+  location: Accompanying manuscript, paper.pdf
+- title: Written on the Wall II, entries 392e and 392f
+  authors:
+  - Ermelinda DeLaViña
+  type: conjecture list
+  relationship: background
+  location: https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/8bd9f691fd56a2ba070ba3a2cb3b6c8750ad6d71/data/wow2_rows_html.json
+- title: Bounds on the k-domination number of a graph
+  authors:
+  - Ermelinda DeLaViña
+  - Wayne Goddard
+  - Michael A. Henning
+  - Ryan Pepper
+  - Emil R. Vaughan
+  type: paper
+  relationship: background
+  location: https://doi.org/10.1016/j.aml.2011.01.013
+- title: Graffiti.pc on the 2-domination number of a graph
+  authors:
+  - Ermelinda DeLaViña
+  - Craig E. Larson
+  - Ryan Pepper
+  - Bill Waller
+  type: paper
+  relationship: background
+  location: https://math1um.github.io/Research/r07.pdf
+related_formalizations: []
+status:
+  scope: Both disproofs are formally verified on a connected 67-vertex graph. The manuscript derives exact
+    invariants for a family that includes a 40-vertex common counterexample.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: Codex
+    tool_setup: Lean 4 and Mathlib. Kernel-reduced finite checks verify the branch obstruction and the
+      graph data. A separate Python verifier computes exact domination and matching numbers.
+    cost:
+      wall_time: Less than one day
+      spend_usd: not tracked
+      hardware: Local workstation
+    prompting_notes: Find and formally verify counterexamples to open mathematical conjectures.
+  spend_usd: not tracked
+  notes: An AI assistant helped develop the mathematics, implement and test the formal proof, and prepare
+    the manuscript.
+fidelity:
+  divergences: The open neighborhood is a union and need not be disjoint from its argument. An injection
+    from pairs of edge endpoints encodes a matching in the specified induced subgraph. Both inequalities
+    use the same definitions and the same graph.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Local machine verification and independent Python computations. External review pending.
+alignment:
+  namespace: BranchDomination
+  statements:
+  - source: Written on the Wall II, entry 392e
+    lean: BranchDomination.not_conjecture392e
+    module: Solution
+    status: proved
+    note: Negation of the universal inequality, witnessed by a connected graph.
+  - source: Written on the Wall II, entry 392f
+    lean: BranchDomination.not_conjecture392f
+    module: Solution
+    status: proved
+    note: Negation of the universal inequality, witnessed by a connected graph.
+acknowledgements: Lean and Mathlib contributors.
